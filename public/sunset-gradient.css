@@ -1,0 +1,128 @@
+/* sunset-gradient - energetic coral/magenta/violet gradients for events and hackathons
+   Default mode: dark. Switch with <html data-mode="light">.
+   Fonts: Google Fonts @import below (or move to a <link> in HTML for speed).
+   Usage: import once, then use .btn .btn-primary .card .input .badge .navbar .hero .section */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;500;600&display=swap");
+
+/* ---------- Structure tokens (mode independent) ---------- */
+:root{
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+  --space-8:72px;
+  --space-9:112px;
+  --fs-xs:.75rem;
+  --fs-sm:.875rem;
+  --fs-md:1rem;
+  --fs-lg:1.25rem;
+  --fs-xl:1.563rem;
+  --fs-2xl:2rem;
+  --fs-3xl:2.5rem;
+  --fs-4xl:clamp(2.5rem,5vw,3.75rem);
+  --dur:180ms;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font-head:'Unbounded', system-ui, sans-serif;
+  --font-body:'Outfit', system-ui, sans-serif;
+  --radius:999px;
+  --radius-lg:24px;
+  --bw:1px;
+  --head-weight:800;
+  --head-tracking:-0.03em;
+  --lift:translateY(-3px);
+  --blur:14px;
+}
+
+/* ---------- Colour tokens: dark (default) ---------- */
+:root,
+[data-mode="dark"]{
+  --scheme:dark;
+  --bg:#150a1f;
+  --surface:#20102f;
+  --surface-2:#2b1740;
+  --text:#fff1ea;
+  --text-muted:#d0b4c4;
+  --border:#43275c;
+  --accent:#ff6b4a;
+  --accent-hover:#ff8466;
+  --accent-border:#ff6b4a;
+  --accent-contrast:#1a0a05;
+  --accent-text:#ff9a7a;
+  --accent-2:#ffc857;
+  --focus:#ffc857;
+  --nav-bg:rgba(21,10,31,.8);
+  --shadow-sm:0 2px 6px rgba(0,0,0,.4);
+  --shadow:0 12px 36px rgba(255,107,74,.28);
+  --hero-bg:linear-gradient(160deg,#ff6b4a55 0%,#c2338a55 45%,#5b2bd655 100%);
+}
+
+/* ---------- Colour tokens: light ---------- */
+[data-mode="light"]{
+  --scheme:light;
+  --bg:#fff4ec;
+  --surface:#ffffff;
+  --surface-2:#ffe6d6;
+  --text:#2a1020;
+  --text-muted:#6a4558;
+  --border:#efc9b3;
+  --accent:#d9381e;
+  --accent-hover:#b92c14;
+  --accent-border:#b92c14;
+  --accent-contrast:#ffffff;
+  --accent-text:#b92c14;
+  --accent-2:#8b3dff;
+  --focus:#8b3dff;
+  --nav-bg:rgba(255,244,236,.85);
+  --shadow-sm:0 2px 6px rgba(42,16,32,.1);
+  --shadow:0 12px 32px rgba(217,56,30,.22);
+  --hero-bg:linear-gradient(160deg,#ffb08a88 0%,#ff7fb088 50%,#b58cff88 100%);
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:var(--scheme)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--fs-md);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:var(--head-weight);line-height:1.15;letter-spacing:var(--head-tracking);margin:0 0 var(--space-3)}
+h1{font-size:var(--fs-4xl)} h2{font-size:var(--fs-2xl)} h3{font-size:var(--fs-lg)}
+p{margin:0 0 var(--space-4);color:var(--text-muted);max-width:65ch}
+a{color:var(--accent-text)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* ---------- Recipes ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:var(--space-2) var(--space-5);font:600 var(--fs-md)/1 var(--font-body);color:var(--text);background:var(--surface);border:var(--bw) solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);cursor:pointer;text-decoration:none;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background var(--dur) var(--ease)}
+.btn:hover{transform:var(--lift);box-shadow:var(--shadow)}
+.btn:active{transform:none}
+.btn-primary{background:var(--accent);color:var(--accent-contrast);border-color:var(--accent-border)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+
+.card{background:var(--surface);border:var(--bw) solid var(--border);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-sm);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.card:hover{transform:var(--lift);box-shadow:var(--shadow)}
+.card h3{color:var(--text)}
+
+.input{width:100%;min-height:44px;padding:var(--space-2) var(--space-4);font:var(--fs-md) var(--font-body);color:var(--text);background:var(--surface-2);border:var(--bw) solid var(--border);border-radius:var(--radius)}
+.input::placeholder{color:var(--text-muted)}
+.input:focus{outline:3px solid var(--focus);outline-offset:2px;border-color:var(--accent)}
+
+.badge{display:inline-block;padding:var(--space-1) var(--space-3);font:600 var(--fs-xs)/1.4 var(--font-body);letter-spacing:.04em;text-transform:uppercase;color:var(--accent-text);background:var(--surface-2);border:1px solid var(--border);border-radius:999px}
+
+.navbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) var(--space-6);background:var(--nav-bg);border-bottom:var(--bw) solid var(--border);backdrop-filter:blur(var(--blur))}
+.navbar a{color:var(--text);text-decoration:none;font-weight:500;padding:var(--space-2)}
+.navbar a:hover{color:var(--accent-text)}
+.navbar a.btn-primary,.navbar a.btn-primary:hover{color:var(--accent-contrast)}
+
+.hero{padding:var(--space-9) var(--space-6);text-align:center;background:var(--hero-bg)}
+.hero h1{max-width:18ch;margin-inline:auto}
+.hero p{margin-inline:auto;font-size:var(--fs-lg)}
+.section{padding:var(--space-8) var(--space-6);max-width:1120px;margin-inline:auto}
+.grid{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.btn:hover,.card:hover{transform:none}}
+
+/* ---------- sunset-gradient signature touches ---------- */
+.input{border-radius:var(--radius)}
+.hero h1{background:linear-gradient(90deg,var(--accent-text),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-primary{background-image:linear-gradient(90deg,var(--accent),var(--accent-2));color:var(--accent-contrast)}
