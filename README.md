@@ -23,6 +23,24 @@ The project combines machine learning, data preprocessing, dimensionality reduct
 
 ---
 
+## 📸 Website Screenshots
+
+### 📊 Application Preview
+
+![Application Preview](./Screenshot%202026-12-05%20011710.png)
+
+### 📈 Analysis Dashboard
+
+![Analysis Dashboard](./Screenshot%202026-12-05%20011717.png)
+
+<div align="center">
+
+[![Explore Full Website](https://img.shields.io/badge/Explore_Full_Website-2563EB?style=for-the-badge&logo=vercel&logoColor=white)](https://equity-market-regime-analysis.vercel.app/)
+
+</div>
+
+---
+
 ## ✨ Key Features
 
 | Feature | Description |
